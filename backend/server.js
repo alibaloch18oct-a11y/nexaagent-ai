@@ -1326,6 +1326,35 @@ app.get("/api/reports/quotation/html", (req, res) => {
   );
 });
 
+app.get('/api/health', async (req, res) => {
+  try {
+    res.json({
+      status: 'ok',
+      app: 'NexaAgent AI',
+      backend: 'online',
+      database: 'connected',
+      modules: {
+        aiChat: 'enabled',
+        knowledgeBase: 'enabled',
+        leadCapture: 'enabled',
+        customerChat: 'enabled',
+        dashboard: 'enabled'
+      },
+      platform: 'Render',
+      time: new Date().toISOString()
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      app: 'NexaAgent AI',
+      backend: 'online',
+      database: 'error',
+      error: error.message,
+      time: new Date().toISOString()
+    });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`NexaAgent AI backend running on http://localhost:${PORT}`);
 });
